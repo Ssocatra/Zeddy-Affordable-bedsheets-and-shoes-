@@ -1,0 +1,331 @@
+/* --- Reset & Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Georgia, serif;
+}
+body {
+  background-color: #f5f5f5;
+  color: #333;
+  transition: background 0.3s ease;
+}
+
+/* --- Colors --- */
+:root {
+  --primary: #0a1f44; /* Navy Blue */
+  --secondary: #1e3a8a; /* Bluish */
+  --cta: #fcbf49; /* Accent color for buttons */
+}
+
+/* --- Hero Section / Header --- */
+.hero {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  animation: slideBackground 15s infinite;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Flex container for logo + hero text */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.logo {
+  height: 200px; /* bigger logo */
+  margin-right: 25px;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* CTA button */
+.cta-button {
+  background-color: var(--cta);
+  color: var(--primary);
+  padding: 15px 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.cta-button:hover {
+  background-color: #e6b840;
+  transform: scale(1.05);
+}
+
+/* Hero slider animation */
+@keyframes slideBackground {
+  0% { background-image: url("Photos/5.jpeg"); }
+  33% { background-image: url("Shoes/14.jpeg"); }
+  66% { background-image: url("Photos/8.jpeg"); }
+  100% { background-image: url("Shoes/14.jpeg"); }
+}
+
+/* --- Filter Section --- */
+.filter-section {
+  text-align: center;
+  margin: 30px 0 20px;
+}
+.filter-section select {
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+.filter-section select:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 5px var(--secondary);
+  outline: none;
+}
+
+/* --- Products Section --- */
+.products-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-size: 1.8rem;
+  transition: color 0.3s ease;
+}
+.products-section h2:hover {
+  color: var(--secondary);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  padding: 60px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  transition: all 0.5s ease;                 
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  padding-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  cursor: pointer;
+  
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  background-color: #f5f5f5;
+  padding: 10px;
+  transition: transform 0.3s ease;
+}
+.product-card img:hover {
+  transform: scale(1.05);
+}
+
+.product-card h3 {
+  margin: 15px 0 5px;
+  font-size: 1.2rem;
+}
+.product-card p {
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-family: Sans-serif;
+}
+.product-card a {
+  background-color: var(--secondary);
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.product-card a:hover {
+  background-color: #163170;
+  transform: scale(1.05);
+}
+
+/* --- Footer --- */
+footer {
+  background-color: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+footer a {
+  color: var(--cta);
+  text-decoration: none;
+}
+
+/* --- Smooth fade for filtering --- */
+.products-section {
+  transition: opacity 0.5s ease;
+}
+
+/* --- Smooth scroll --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Responsive --- */
+@media(max-width: 1024px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+}
+
+@media(max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .logo {
+    margin-right: 0;
+    margin-bottom: 15px;
+    height: 100px;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .products {
+    padding: 40px 20px;
+    gap: 30px;
+  }
+  .product-card img {
+    height: 220px;
+  }
+}
+
+@media(max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+  .cta-button {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+  .product-card img {
+    height: 200px;
+  }
+  .products {
+    gap: 20px;
+  }
+}
+
+/* Modal / Lightbox */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  overflow: auto;
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 60px auto;
+  padding: 20px;
+  max-width: 500px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.modal-content h3 {
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.modal-content p {
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.modal-content a {
+  background-color: var(--secondary);
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+.modal-content a:hover {
+  background-color: #163170;
+  transform: scale(1.05);
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.close:hover {
+  color: var(--secondary);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
